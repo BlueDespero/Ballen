@@ -187,6 +187,11 @@ IMPORTANT: history must read as a series of small, self-contained changes.
 
 ## Agent skills
 
+### Handoff
+
+`docs/agents/handoff.md`: where the work stands, the decisions made with the owner and what's open. Read it first in
+a new session, and update it when you finish a piece of work.
+
 ### Issue tracker
 
 Issues and specs live in GitHub Issues for BlueDespero/Ballen (via `gh`). See `docs/agents/issue-tracker.md`.
