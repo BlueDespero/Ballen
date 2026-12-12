@@ -193,6 +193,24 @@ Android tablet (large screen, split screen) and an older or low-end phone (start
 - Larger text, colour-blind symbols and Polish all look right.
 - Note frame rate, start-up time and battery in the release audit.
 
+## Next steps
+
+Where the release stands as of December 2026; start here when picking the work up again. All of the code is on
+`master`; what's left waits on the account owner, except the optional items.
+
+1. **Turn on GitHub Pages** (Settings > Pages > Source: GitHub Actions), then run the Pages workflow on `master`
+   (Actions > Pages > Run workflow). Its first run failed because Pages was off. Then check that
+   `https://bluedespero.github.io/Ballen/privacy-policy.html` loads: Play needs that URL.
+2. **Make the upload key and add the secrets** `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEY_ALIAS` and
+   `ANDROID_KEYSTORE_PASSWORD` (steps in the CI section of `CLAUDE.md`). Until then CI's bundles are signed with
+   a throwaway key and Play won't take them.
+3. **Play Console steps** below, from 1. Store listing images (phone and tablet screenshots, the 1024×500
+   feature graphic) can be made from the web build; ask for them.
+4. **Device check** (ticket 12) on the internal testing track, which also checks tickets 4 and 5 on a device.
+5. **Closed test** with the Google Group, 14 days, then production access.
+
+Optional: move the workflows' actions off Node 20, which GitHub has deprecated (CI warns about it).
+
 ## Play Console steps (no code)
 
 Done by the account owner, in this order, once tickets 1–8 and 10 are in:
