@@ -129,7 +129,7 @@ Every pull request and every push to `master` runs:
 
 `.github/workflows/ai-gates.yml` runs the AI level gates nightly and on demand (Actions tab, "AI gates", with a match
 count): 1000 seeded matches per pairing, Normal beating Easy in at least 65% of decided matches and Hard beating Normal
-in at least 60% (played in 4 parts at once with `--start`, about an hour).
+in at least 60% (played in 4 parts at once with `--start`, about 2¼ hours).
 
 Deploy needs, under the repo's Settings > Secrets and variables > Actions: the secret `BUTLER_API_KEY` (an itch.io
 API key) and the variable `ITCH_GAME` (`user/game`). Without them its first step fails and names what is missing.

@@ -23,7 +23,7 @@ env:
 jobs:
   gates:
     runs-on: ubuntu-latest
-    # Hard's playouts make its gate the long part: about an hour on 4 cores.
+    # Hard's playouts make its gate the long part: about 2 h 15 min on 4 cores.
     timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4

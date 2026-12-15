@@ -666,7 +666,7 @@ Before merging a change to `ai/`:
 7. This document, the technical design's AI section and, if levels change, the GDD's level table updated.
 8. The level gates hold over 1000 seeded matches (the nightly "AI gates" workflow, or locally
    `godot --headless --path . -s harness/run_harness.gd -- --matches 1000 --seed 1 --levels normal,easy --gate 0.65`):
-   Normal beats Easy ≥ 65%, and Hard beats Normal ≥ 60%. Hard's run takes about an hour on 4 cores; the workflow plays
+   Normal beats Easy ≥ 65%, and Hard beats Normal ≥ 60%. Hard's run takes about 2 h 15 min on GitHub's 4-core runner; the workflow plays
    it in 4 parts at once with `--start` and adds up the wins.
 
 ## Tests
