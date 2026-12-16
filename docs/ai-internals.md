@@ -31,7 +31,7 @@ Keep this document in step with `ai/`: every PR that changes the AI updates the 
 | --- | --- | --- |
 | Easy | Built | Belief with `easy_model()` (uniform, temper 0.15), `GuessPolicy(0.95)`, `LooseColourPick` (focus 0.4), `AnyLegalPlacement` |
 | Normal | Built | Belief with `normal_model()`, `DangerGuessPolicy`, `InformationColourPick`, `HidingPlacement` |
-| Hard | Built (#22): beats Normal 61.4% over 1000 seeded matches (gate 60%) | Belief with `normal_model()`, `RolloutGuessPolicy` (32 playouts), `SoftmaxColourPick`, `RolloutPlacement` (4 cells × 8 playouts); thinks in steps in the scene, at most 2.5 s a decision |
+| Hard | Built (#22): beats Normal 64.1% over 1000 seeded matches (gate 60%) | Belief with `normal_model()`, `RolloutGuessPolicy` (32 playouts), `SoftmaxColourPick`, `RolloutPlacement` (4 cells × 8 playouts); thinks in steps in the scene, at most 2.5 s a decision |
 
 `AILevel.BUILT` lists the playable levels (all three); the match setup screen would show a level not built as
 "coming soon". Hard's playouts play its own future moves with its one-step pieces (`AIController.hard_without_search`:
@@ -543,14 +543,19 @@ affordable). Against Normal, same seeds:
 | Same, 16 playouts, for comparison with the next row | 0–399 | 225 – 173, 2 draws (56.5%) |
 | Same, 32 playouts per decision | 0–399 | 233 – 165, 2 draws (58.5%) |
 | Playout guessing (16) **and** `RolloutPlacement` (4 cells × 8 playouts) | 0–399 | 237 – 161, 2 draws (59.5%) |
-| **Gate run:** playout guessing (32) and `RolloutPlacement` (4 cells × 8 playouts) | 0–999 | **613 – 385, 2 draws (61.4%): gate met** |
+| Gate run before the noise margin: playout guessing (32) and `RolloutPlacement` (4 cells × 8 playouts) | 0–999 | 613 – 385, 2 draws (61.4%): gate met |
+| **Gate run as built:** the same, with `NOISE_MARGIN` 1.5 | 0–999 | **639 – 358, 3 draws (64.1%): gate met** |
 
 - **Playing the AI on as Normal undervalues waiting.** Normal hides worse than Hard, so in the playouts the opponent
   names the AI's rule more often than it does in real play, waiting looks bad, and the AI guesses early and wrong.
 - **Placement by playouts adds about 3 points** over playout guessing alone on the same seeds (59.5% against
   56.5%): 123–76 on seeds 0–199 and 114–85 on seeds 200–399. Over 1000 matches, with 32 playouts for guessing, it
   meets the gate: 613–385 (61.4%, standard error about 1.5 points). The run took about 1.5 hours on 4 cores. This
-  is Hard as built.
+  was Hard before the noise margin.
+- **The noise margin helps:** with `NOISE_MARGIN` at 1.5 standard errors, Hard beats Normal 639–358, 3 draws
+  (64.1%), 2.7 points above the run without it on the same seeds. Each of the 4 parts was between 62.7% and 65.7%.
+  Measured by the "AI gates" workflow on `master` in December 2026; Hard's step took 2 h 15 min on GitHub's 4-core
+  runner. This is Hard as built.
 - **More playouts help a little:** 32 instead of 16 gains about 2 points on the same seeds, at twice the cost.
 - **The best version gains about 2.4 points** over the one-step estimate (standard error about 2 points over 600
   matches). Hard still loses mostly through its own wrong guesses.
@@ -661,7 +666,7 @@ Before merging a change to `ai/`:
 7. This document, the technical design's AI section and, if levels change, the GDD's level table updated.
 8. The level gates hold over 1000 seeded matches (the nightly "AI gates" workflow, or locally
    `godot --headless --path . -s harness/run_harness.gd -- --matches 1000 --seed 1 --levels normal,easy --gate 0.65`):
-   Normal beats Easy ≥ 65%, and Hard beats Normal ≥ 60%. Hard's run takes about an hour on 4 cores; the workflow plays
+   Normal beats Easy ≥ 65%, and Hard beats Normal ≥ 60%. Hard's run takes about 2 h 15 min on GitHub's 4-core runner; the workflow plays
    it in 4 parts at once with `--start` and adds up the wins.
 
 ## Tests
@@ -699,3 +704,4 @@ Before merging a change to `ai/`:
 | #22 (part) | `legal_cells` reuses one scratch board (twice as fast), then counts whole-board conditions once per call, then compiles rules to cell bit masks (about 20 times faster again); `InformationColourPick.outcomes()`; Hard variants and calibration against today's Normal measured; `Match.resume`; `RolloutGuessPolicy` measured (57.4%) |
 | Docs | `docs/ai-theory-explained.md`: the theory and equations for non-specialists, with worked examples and DMU sections |
 | #22 | Hard is built: `RolloutGuessPolicy` and `RolloutPlacement` over `Playouts` (`Match.resume`); controllers can think in steps (`thinks_in_steps`, `think_step`); a 2.5 s thinking limit in the scene; harness `--start`; Hard in the CI smoke run and the nightly gates |
+| #22 (gate) | Hard's gate re-run with `NOISE_MARGIN` 1.5: 639–358, 3 draws (64.1%) over 1000 seeded matches |

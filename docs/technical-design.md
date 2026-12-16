@@ -370,7 +370,8 @@ search.
 - **`RolloutGuessPolicy`** guesses when 2p − 1 beats the average result of 32 playouts in which it doesn't guess now.
 - **`RolloutPlacement`** plays out the 4 best hiding cells (`ExposurePlacement`'s ranking) 8 times each on shared
   seeds, and places on the best.
-- **Result:** Hard beats Normal 613–385 over 1000 seeded matches (61.4%; gate 60%).
+- **Result:** Hard beats Normal 639–358, 3 draws, over 1000 seeded matches (64.1%; gate 60%), with the noise margin
+  (`NOISE_MARGIN`, 1.5 standard errors); 613–385 (61.4%) without it.
 - **Thinking in steps:** a decision takes about 2 s in Chrome. `Controller.thinks_in_steps()` makes `MatchDriver`
   call `think_step(view, deadline)` once a frame (12 ms slices) until the command is ready. The playout policies
   carry on where they stopped, with the same random draws, so a seeded match plays the same. In the scene a

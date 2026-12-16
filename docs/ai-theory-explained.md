@@ -474,7 +474,8 @@ turn look worthwhile.
   safer than it is (section 6); a lower temper helped.
 - Guessing by playouts won 57.4% against Normal, up from 55%. Placing by playouts too (each of the 4 best hiding
   cells played out 8 times, on the same imagined matches so they are compared fairly) brought Hard to 61.4% over
-  1000 matches, past its 60% target. That is Hard as built.
+  1000 matches, past its 60% target. Requiring the gain from guessing to clear the playouts' noise (1.5 standard
+  errors) then raised it to 64.1%. That is Hard as built.
 
 **Idea: tree search (next).** Playouts judge one decision: guess or wait. **Monte Carlo tree search** (MCTS) uses
 the same playouts for every decision (colours and cells too). It grows a tree of the most promising lines, spending
